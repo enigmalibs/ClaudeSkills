@@ -13,3 +13,6 @@
 | FEATURE-C001 | Skill and command update scripts      | DONE   | docs/plan/FEATURE-C001.md |
 | - PHASE01    | Linux update.sh                       | DONE   | (in FEATURE-C001.md)      |
 | - PHASE02    | Windows update.ps1 and update.bat     | DONE   | (in FEATURE-C001.md)      |
+| FEATURE-341A | /vibe-interview planning command      | TODO   | docs/plan/FEATURE-341A.md |
+| - PHASE01    | Command and skill cross-references    | TODO   | (in FEATURE-341A.md)      |
+| - PHASE02    | README and update-script checks       | TODO   | (in FEATURE-341A.md)      |
