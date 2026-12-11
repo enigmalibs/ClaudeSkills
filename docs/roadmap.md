@@ -16,4 +16,4 @@
 | FEATURE-341A | /vibe-interview planning command      | DONE   | docs/plan/FEATURE-341A.md |
 | - PHASE01    | Command and skill cross-references    | DONE   | (in FEATURE-341A.md)      |
 | - PHASE02    | README and update-script checks       | DONE   | (in FEATURE-341A.md)      |
-| FEATURE-15FD | Claude Code repository icon           | TODO   | docs/plan/FEATURE-15FD.md |
+| FEATURE-15FD | Claude Code repository icon           | DONE   | docs/plan/FEATURE-15FD.md |

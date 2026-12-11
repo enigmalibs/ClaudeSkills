@@ -1,4 +1,4 @@
-**Status:** TODO
+**Status:** DONE
 **Type:** FEATURE (single phase)
 **Branch:** feature/feature-15fd-claude-code-icon
 **Run:** feature/2026-12-11-claude-code-icon
@@ -26,9 +26,7 @@ Commit an icon that stands for Claude Code to this repository, so that Enigma.Gi
 
 See *Decisions taken autonomously*. In short: original SVG artwork at `assets/icon.svg`, one file, drawn in its own colours in the subset GitClient reads. It is verified with GitClient's own decoder in a scratch harness that is not committed, and documented in the README.
 
-## PHASE01 — Icon and README note
-
-**Status:** TODO
+## Phase — single: icon and README note
 
 ### Steps
 
@@ -44,7 +42,7 @@ See *Decisions taken autonomously*. In short: original SVG artwork at `assets/ic
    - Run it headless (Skia drawing). It must:
      - call `RepositoryIconImages.CanDecode(bytes, ".svg", out _)` and get `true`;
      - call `RepositoryIconImages.Decode`: `Image` is set and `Glyph` is `null` (drawn in its own colours);
-     - call `SvgIconParser.Parse` and print the layers (expected 4: the tile, the chevron and three rays);
+     - call `SvgIconParser.Parse` and print the layers (expected 5: the tile, the chevron and three rays);
      - render the decoded image to 24×24, 48×48 and 256×256 PNGs in the scratchpad.
    - Inspect the PNGs: the chevron and the asterisk are distinct at 24 px, and nothing is cut off.
 3. `README.md`:
@@ -56,7 +54,7 @@ See *Decisions taken autonomously*. In short: original SVG artwork at `assets/ic
 
 - `assets/icon.svg` exists, is under 1 KB and well under GitClient's 1 MB SVG cap, and is well-formed XML with no DTD.
 - `grep -nE 'style=|class=|<defs|<use|Gradient|<text|<image|clipPath|<mask|<filter|-opacity' assets/icon.svg` prints nothing.
-- The harness in step 2 reports `CanDecode = true`, `Image` set, `Glyph` null, and 4 parsed layers. Its 24/48/256 px renders were inspected. The done doc records the output and the checks.
+- The harness in step 2 reports `CanDecode = true`, `Image` set, `Glyph` null, and 5 parsed layers. Its 24/48/256 px renders were inspected. The done doc records the output and the checks.
 - Contrast, computed from WCAG relative luminance and recorded in the done doc: the white marks on the tile are at least 3:1 (non-text graphics).
 - The README tree and *Maintaining this repository* carry the step 3 text, and the tree's comment column stays aligned.
 - `git diff --stat` against the run branch lists only `assets/icon.svg`, `README.md`, the roadmap, this plan and `docs/done/FEATURE-15FD.md`.
