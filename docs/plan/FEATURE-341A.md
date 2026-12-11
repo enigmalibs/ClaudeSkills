@@ -1,4 +1,4 @@
-**Status:** TODO
+**Status:** IN PROGRESS
 **Type:** FEATURE (multi-phase)
 **Branches:** feature/feature-341a-phase01-vibe-interview-command · feature/feature-341a-phase02-readme-update-scripts
 **Run:** feature/2026-12-11-vibe-interview-command
@@ -31,7 +31,7 @@ See *Decisions taken autonomously* for the reasons. In short:
 
 ## PHASE01 — Command and skill cross-references
 
-**Status:** TODO
+**Status:** DONE
 
 ### Steps
 

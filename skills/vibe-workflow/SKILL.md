@@ -1,8 +1,8 @@
 ---
 name: vibe-workflow
-description: Use when running the autonomous /vibe workflow — the override layer on top of dev-workflow that lets a run decide instead of ask, commit and merge its own devs on a category-prefixed <feature|bugfix|review>/<date>-<slug> run branch, bound fix attempts, quarantine red devs, resume after a session dies, and forbid pushes, sub-agents, attribution trailers, and any write to the starting branch. Loaded by the autonomous run commands /vibe and /bulk only — never by /interview or /build.
+description: Use when running the autonomous /vibe workflow — the override layer on top of dev-workflow that lets a run decide instead of ask, commit and merge its own devs on a category-prefixed <feature|bugfix|review>/<date>-<slug> run branch, bound fix attempts, quarantine red devs, resume after a session dies, and forbid pushes, sub-agents, attribution trailers, and any write to the starting branch. Loaded by the autonomous run commands /vibe and /bulk only — never by /interview, /vibe-interview or /build.
 metadata:
-  version: "7.2.0"
+  version: "7.2.1"
 ---
 
 # Vibe workflow — autonomy overrides on top of dev-workflow
@@ -16,7 +16,7 @@ metadata:
 
 **The run is the §6 build loop**, after the run command's own first phase (`/vibe` plans a spec, `/bulk` claims planned items), ending with the §11 report. Files are the state (§9).
 
-Loaded by `/vibe` and `/bulk` only — never `/interview` or `/build` — after `dev-workflow` and its `reference/build-flow.md`. Everything those define applies unless superseded here; where they disagree, this skill wins, and it never restates or edits them. `<command>` is the running command's name.
+Loaded by `/vibe` and `/bulk` only — never `/interview`, `/vibe-interview` or `/build` — after `dev-workflow` and its `reference/build-flow.md`. Everything those define applies unless superseded here; where they disagree, this skill wins, and it never restates or edits them. `<command>` is the running command's name.
 
 A run stops only when every run item is `DONE` or quarantined, or when the session dies (`/<command>` with no argument then resumes it, §9) — or on a pre-flight refusal (§10), before anything is written. It needs a permission mode that does not prompt for `git commit` and file writes, never plan mode; a permission prompt mid-run is the user's environment, not a reason to ask.
 
@@ -114,7 +114,7 @@ Every plan file a run owns carries, directly after its header block (the consecu
 **Run:** feature/2026-09-10-user-auth
 ```
 
-`/vibe` writes it into each plan file it creates; `/bulk` adds it in its claim commit. It names the run branch exactly — no glob or abbreviation (§3). The run's items are exactly the plan files carrying its marker: never items recalled from the conversation, never another run's, and for `/vibe` never rows `/interview` planned (those are for `/build` or `/bulk`).
+`/vibe` writes it into each plan file it creates; `/bulk` adds it in its claim commit. It names the run branch exactly — no glob or abbreviation (§3). The run's items are exactly the plan files carrying its marker: never items recalled from the conversation, never another run's, and for `/vibe` never rows `/interview` or `/vibe-interview` planned (those are for `/build` or `/bulk`).
 
 **Resumable:** the current branch is a run branch — named by some plan file's `**Run:**` marker (legacy `vibe/…` / `bulk/…` included) — or a dev branch of a run item: named per `dev-workflow` *Version Control* for an item or phase (`feature/feature-3a7f-phase02-…` → `FEATURE-3A7F-PHASE02`) whose plan file carries a `**Run:**` marker naming an existing branch — the run branch — whatever the row's status. Never infer a run from a name alone. Then the first row matching the state applies:
 
@@ -140,13 +140,13 @@ Read-only checks: a git repository · `git status --porcelain` empty (for a new 
 - run-branch name collision — <command>: cannot start — branch `<run branch>` already exists. Re-run with different wording, or resume it with `/<command>` (no argument) from that branch.
 - no argument, nothing resumable (`/vibe`) — vibe: nothing to resume here — pass a spec to start a run.
 - unrecognized resume state (§9) — <command>: cannot resume — `<dev branch>` is in a state §9 does not cover. Inspect it and settle it by hand, then re-run.
-- no roadmap (`/bulk`) — bulk: nothing to build — no `docs/roadmap.md` here. Plan items with `/interview` first.
-- unknown ID (`/bulk`) — bulk: cannot start — `<ID>` is not in `docs/roadmap.md`. Check the ID, or plan it with `/interview` first.
+- no roadmap (`/bulk`) — bulk: nothing to build — no `docs/roadmap.md` here. Plan items with `/interview` or `/vibe-interview` first.
+- unknown ID (`/bulk`) — bulk: cannot start — `<ID>` is not in `docs/roadmap.md`. Check the ID, or plan it with `/interview` or `/vibe-interview` first.
 - phase ID passed (`/bulk`) — bulk: cannot start — `<phase ID>` is a phase. Pass the base ID `<base ID>` (its `TODO` phases build in order), or use `/build <phase ID>` for a single phase.
 - ID not `TODO` (`/bulk`) — bulk: cannot start — `<ID>` is `<status>`. Only `TODO` rows are built; an `IN PROGRESS` row belongs to `/build`, a quarantine, or another run.
 - ID owned by another run (`/bulk`) — bulk: cannot start — `<ID>` already carries `**Run:** <branch>`. Resume that run from its branch, or finish the item with `/build <ID>`.
-- plan file missing (`/bulk`) — bulk: cannot start — `docs/plan/<ID>.md` does not exist. Plan the item with `/interview` first.
-- nothing selectable (`/bulk`) — bulk: nothing to build — no unowned `TODO` row in `docs/roadmap.md`. Plan items with `/interview` first.
+- plan file missing (`/bulk`) — bulk: cannot start — `docs/plan/<ID>.md` does not exist. Plan the item with `/interview` or `/vibe-interview` first.
+- nothing selectable (`/bulk`) — bulk: nothing to build — no unowned `TODO` row in `docs/roadmap.md`. Plan items with `/interview` or `/vibe-interview` first.
 - no argument, nothing resumable (`/bulk`) — *(not a stop — no argument outside a run branch starts a new run over every unowned `TODO` row; listed here so the two commands' no-argument semantics sit side by side.)*
 
 ## §11 — End-of-run report
