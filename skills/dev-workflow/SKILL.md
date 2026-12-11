@@ -1,8 +1,8 @@
 ---
 name: dev-workflow
-description: Use when planning or implementing tracked work items under this house dev workflow — the roadmap registry (docs/roadmap.md) and its roadmap.py script, per-item plan files (docs/plan/<ID>.md), completion records (docs/done/<ID>.md), FEATURE-HHHH/BUG-HHHH/CODE-REVIEW-HHHH work-item IDs, branch naming, and, in its build-flow reference, the Definition of Done and multi-phase progress reporting. Loaded by the /interview, /build, /vibe and /bulk commands; apply it whenever allocating a work-item ID, writing a plan file, branching for a dev, or reporting a dev as done.
+description: Use when planning or implementing tracked work items under this house dev workflow — the roadmap registry (docs/roadmap.md) and its roadmap.py script, per-item plan files (docs/plan/<ID>.md), completion records (docs/done/<ID>.md), FEATURE-HHHH/BUG-HHHH/CODE-REVIEW-HHHH work-item IDs, branch naming, and, in its build-flow reference, the Definition of Done and multi-phase progress reporting. Loaded by the /interview, /vibe-interview, /build, /vibe and /bulk commands; apply it whenever allocating a work-item ID, writing a plan file, branching for a dev, or reporting a dev as done.
 metadata:
-  version: "9.2.0"
+  version: "9.2.1"
 ---
 
 # Dev workflow — house planning, tracking & version-control standards
@@ -16,13 +16,13 @@ metadata:
 - **Every open question ends with the `None of these — I'll describe it` option** (*Asking questions*).
 - Roadmap edits, status flips, footnotes, IDs and progress tables go through `scripts/roadmap.py` (*roadmap.md*).
 
-How tracked work is planned, recorded and delivered: `/interview` plans, `/build` builds one planned item, `/vibe` and `/bulk` add `vibe-workflow` on top. A codebase's own conventions (docs layout, branch naming, roadmap or ID scheme) win — confirm them before allocating IDs or branching.
+How tracked work is planned, recorded and delivered: `/interview` plans (`/vibe-interview` the same way, deciding instead of asking), `/build` builds one planned item, `/vibe` and `/bulk` add `vibe-workflow` on top. A codebase's own conventions (docs layout, branch naming, roadmap or ID scheme) win — confirm them before allocating IDs or branching.
 
 A *dev* is one deliverable unit of work — a single-phase item, or one phase of a multi-phase item — with its own branch, roadmap status update, completion record and suggested commit message.
 
 ## Two flows: planning vs building
 
-- Planning flow — write the roadmap row(s) and plan file(s) at `TODO` on your current branch or `HEAD`, and create no dev branch. The plan file is the durable contract a later build consumes. `/interview` always runs this flow and never implements.
+- Planning flow — write the roadmap row(s) and plan file(s) at `TODO` on your current branch or `HEAD`, and create no dev branch. The plan file is the durable contract a later build consumes. `/interview` and `/vibe-interview` always run this flow and never implement.
 - Build flow — create the dev's branch from the current `HEAD` first, then implement. Uncommitted planning artifacts are its first change — a new row and plan written directly at `IN PROGRESS` — or, for an existing plan, flipping its item/phase to `IN PROGRESS`. `/build` runs this flow on an already-planned item; `/interview` never does.
 
 The build flow's procedures — branching, the Definition of Done, the documentation freshness sweep, the pause between devs, progress reporting, sub-agent delegation — are in [`reference/build-flow.md`](reference/build-flow.md): read it before building a dev. The planning flow never needs it.
