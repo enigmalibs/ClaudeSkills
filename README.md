@@ -29,6 +29,7 @@ ClaudeSkills/
 ├── scripts/                     copy-install / update scripts
 │   ├── linux/update.sh
 │   └── windows/update.ps1       (+ update.bat, which runs it)
+├── assets/icon.svg              this repository's icon, for Enigma.GitClient's tile
 └── docs/                        this repository's own roadmap, plans and
                                  completion records (the workflow, applied to itself)
 ```
@@ -231,3 +232,4 @@ Skills load automatically when a task matches their description, or when a comma
   python3 -B -m unittest discover -s skills/dev-workflow/scripts      # Windows: py -3 -B -m unittest …
   python3 -B -m unittest discover -s skills/html-report/scripts
   ```
+- **The repository icon** is `assets/icon.svg`: a terminal prompt and an asterisk standing for Claude Code. It is drawn in the SVG subset Enigma.GitClient reads: shapes and strokes in presentation attributes, with no `style` attribute, gradient or text. To show it on this repository's tile, right-click the tile, choose *Choose an icon…* and pick the file. The client keeps a copy, so after you change the file, choose it again.
