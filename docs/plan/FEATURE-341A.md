@@ -1,4 +1,4 @@
-**Status:** IN PROGRESS
+**Status:** DONE
 **Type:** FEATURE (multi-phase)
 **Branches:** feature/feature-341a-phase01-vibe-interview-command · feature/feature-341a-phase02-readme-update-scripts
 **Run:** feature/2026-12-11-vibe-interview-command
@@ -97,7 +97,7 @@ See *Decisions taken autonomously* for the reasons. In short:
 
 ## PHASE02 — README and update-script checks
 
-**Status:** TODO
+**Status:** DONE
 
 ### Steps
 

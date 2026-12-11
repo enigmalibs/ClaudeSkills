@@ -4,7 +4,7 @@ House slash commands and skills for [Claude Code](https://claude.com/claude-code
 
 ## What's inside
 
-- **5 slash commands** — `/interview`, `/build`, `/vibe`, `/bulk`, `/review` — that you run by typing them.
+- **6 slash commands** — `/interview`, `/vibe-interview`, `/build`, `/vibe`, `/bulk`, `/review` — that you run by typing them.
 - **17 skills** — instructions Claude loads on demand: 3 workflow skills the commands depend on, 11 .NET and desktop convention skills, and 3 tooling skills.
 - **`roadmap.py`** — a standard-library Python script that keeps the roadmap table and statuses consistent.
 
@@ -12,6 +12,7 @@ House slash commands and skills for [Claude Code](https://claude.com/claude-code
 ClaudeSkills/
 ├── commands/                    slash commands  → ~/.claude/commands/
 │   ├── interview.md
+│   ├── vibe-interview.md
 │   ├── build.md
 │   ├── vibe.md
 │   ├── bulk.md
@@ -80,13 +81,14 @@ Copy the folders you need into the project's `.claude/commands/` and `.claude/sk
 
 ### What to install
 
-Install the commands and skills **from the same checkout**. Each command loads skills by name — `/interview` and `/build` need `dev-workflow`, `/vibe` and `/bulk` also need `vibe-workflow`, `/review` needs `review-standards` and `html-report` — and they evolve together. The other stack and tooling skills are optional; without them the commands still run, just without those conventions.
+Install the commands and skills **from the same checkout**. Each command loads skills by name — `/interview`, `/vibe-interview` and `/build` need `dev-workflow`, `/vibe` and `/bulk` also need `vibe-workflow`, `/review` needs `review-standards` and `html-report` — and they evolve together. The other stack and tooling skills are optional; without them the commands still run, just without those conventions.
 
 ### Update and uninstall
 
 ```bash
 git -C ~/src/ClaudeSkills pull                       # linked installs update in place;
-                                                     # re-run the link loops to pick up new skills
+                                                     # re-run the link loops to pick up new
+                                                     # commands and skills
 find ~/.claude/commands ~/.claude/skills -maxdepth 1 -type l -lname "$HOME/src/ClaudeSkills/*" -delete
                                                      # uninstall: removes only the links into the clone
 ```
@@ -102,9 +104,11 @@ Work is **planned first and built later**. Planning produces a plan file that is
                          |  docs/review/<date>-<scope>.md
                          v
   spec draft -----> /interview -----> docs/roadmap.md + docs/plan/<ID>.md   (TODO)
-      |             asks you, plans          |
-      |                                      +--> /build <ID>     one dev at a time; you commit
-      |                                      +--> /bulk [<ID>…]   every TODO dev, unattended
+      |             asks you, plans     ^    |
+      |                                 |    +--> /build <ID>     one dev at a time; you commit
+      |                                 |    +--> /bulk [<ID>…]   every TODO dev, unattended
+      +-----------> /vibe-interview ----+
+      |             answers its own interview, plans only
       |
       +-----------> /vibe  ---------> plans *and* builds unattended on a run branch
                     answers its own interview
@@ -131,24 +135,32 @@ The full rules live in [`skills/dev-workflow/SKILL.md`](skills/dev-workflow/SKIL
 
 - **Plan together, build step by step** — `/interview <spec>`, commit the plan, then `/build` and commit after each dev.
 - **Plan together, build unattended** — `/interview <spec>`, commit the plan, then `/bulk`; review and merge the run branch.
+- **Plan with a large model, build with a smaller one** — `/vibe-interview <spec>` (on Fable, say), review and commit the plan, switch model with `/model` (to Opus, say), then `/bulk <ID>…`; review and merge the run branch.
 - **Hands-off** — `/vibe <spec>`; review and merge the run branch.
-- **From a code review** — `/review`, then `/interview @docs/review/<date>-<scope>.md` (or `/vibe @…`) to turn its findings into a `CODE-REVIEW` item.
+- **From a code review** — `/review`, then `/interview @docs/review/<date>-<scope>.md` (or `/vibe-interview @…`, `/vibe @…`) to turn its findings into a `CODE-REVIEW` item.
 
 ## Commands
 
-All five commands set `disable-model-invocation: true`: they run only when you type them, never on Claude's own initiative.
+All six commands set `disable-model-invocation: true`: they run only when you type them, never on Claude's own initiative.
 
-| Command      | Argument                          | Does                                                  | Git                                                           |
-|--------------|-----------------------------------|-------------------------------------------------------|---------------------------------------------------------------|
-| `/interview` | `<spec draft>`                    | Interviews you, then writes roadmap rows + plan files | Writes on your current branch; never commits                  |
-| `/build`     | `[<ID>]`                          | Implements one planned dev to the Definition of Done  | Cuts the dev branch; prints the commit message for you to run |
-| `/vibe`      | `[<spec draft>]`                  | Plans a spec itself, then builds every dev            | Commits and merges on a run branch; never pushes              |
-| `/bulk`      | `[<ID>…]`                         | Builds already-planned `TODO` items unattended        | Commits and merges on a run branch; never pushes              |
-| `/review`    | `[<ID>… \| <path> \| scope text]` | Reviews a .NET solution against the house skills      | Read-only; writes two report files under `docs/review/`       |
+| Command           | Argument                          | Does                                                          | Git                                                           |
+|-------------------|-----------------------------------|---------------------------------------------------------------|---------------------------------------------------------------|
+| `/interview`      | `<spec draft>`                    | Interviews you, then writes roadmap rows + plan files         | Writes on your current branch; never commits                  |
+| `/vibe-interview` | `<spec draft>`                    | Plans a spec itself — roadmap rows + plan files, no questions | Writes on your current branch; never commits                  |
+| `/build`          | `[<ID>]`                          | Implements one planned dev to the Definition of Done          | Cuts the dev branch; prints the commit message for you to run |
+| `/vibe`           | `[<spec draft>]`                  | Plans a spec itself, then builds every dev                    | Commits and merges on a run branch; never pushes              |
+| `/bulk`           | `[<ID>…]`                         | Builds already-planned `TODO` items unattended                | Commits and merges on a run branch; never pushes              |
+| `/review`         | `[<ID>… \| <path> \| scope text]` | Reviews a .NET solution against the house skills              | Read-only; writes two report files under `docs/review/`       |
 
 ### `/interview` — plan with you
 
 Classifies the draft as a `FEATURE`, `BUG` or `CODE-REVIEW`, explores the codebase, then asks its questions in rounds — highest impact first, each with a recommended option. Every rule of the house skills is applied rather than asked. It prints a consolidated summary, writes the roadmap rows and plan files at `TODO`, and suggests a `docs(roadmap): plan …` commit. **It never implements.** Answer "go with your recommendations" at any point to converge quickly.
+
+### `/vibe-interview` — plan without questions
+
+Plans like `/interview`, but answers its own questions the way `/vibe` does, with the options it would have recommended. Each decision is recorded in the plan under *Decisions taken autonomously*, so you can review them before you commit. It writes the roadmap rows and plan files at `TODO` on your current branch, then prints the files to stage, the `docs(roadmap): plan …` commit and the next step. **It never implements, branches or commits.** Its plans carry no run marker, so `/bulk` and `/build` take them like any planned item.
+
+Use it to let a large model plan and a smaller one build: run it on the planning model, commit the plan, switch with `/model`, then run `/bulk <ID>…`. It pins no model, so the choice stays yours. It refuses to start in plan mode.
 
 ### `/build` — build one planned dev
 
@@ -156,7 +168,7 @@ With an ID, builds that item's next `TODO` / `IN PROGRESS` phase (or the given p
 
 ### `/vibe` and `/bulk` — unattended runs
 
-`/vibe <spec>` answers its own interview with the options it would have recommended (recording each decision in the plan) and builds the result. `/bulk` builds items that `/interview` already planned: every unowned `TODO` row, or the base IDs you pass. Both:
+`/vibe <spec>` answers its own interview with the options it would have recommended (recording each decision in the plan) and builds the result. `/bulk` builds items that `/interview` or `/vibe-interview` already planned: every unowned `TODO` row, or the base IDs you pass. Both:
 
 - work on a **run branch** `<feature|bugfix|review>/<yyyy-mm-dd>-<slug>` cut from your current `HEAD`, and fast-forward each dev into it (`--ff-only`, falling back to `--no-ff` only if the run branch moved), so it stays linear — the planning or claim commit, then one commit per dev — and reads as one bubble once you merge it;
 - take **one build/test baseline per run**, before the first dev, and measure every dev against it;
